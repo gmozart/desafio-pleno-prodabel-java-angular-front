@@ -1,0 +1,39 @@
+<!-- listagem-solicitacoes.component.html -->
+
+<div class="container-solicitacoes">
+  <h2>Listagem de Solicitações</h2>
+
+  <table *ngIf="solicitacoes.length > 0; else semSolicitacoes">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Descrição</th>
+        <th>Data de Criação</th>
+        <th>Usuário</th>
+        <th>Funcionário</th>
+        <th>Bairro</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let solicitacao of solicitacoes">
+        <td>{{ solicitacao.id }}</td>
+        <td>{{ solicitacao.descricao }}</td>
+        <td>{{ solicitacao.dataCriacao | date:'short' }}</td>
+        <td>{{ solicitacao.usuarioId }}</td>
+        <td>{{ solicitacao.funcionarioId }}</td>
+        <td>{{ solicitacao.bairro.nome }}</td>
+        <td>{{ solicitacao.status }}</td>
+        <td>
+          <button class="editar" (click)="editarSolicitacao(solicitacao)">Editar</button>
+          <button class="deletar" (click)="deletarSolicitacao(solicitacao.id)">Deletar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #semSolicitacoes>
+    <p>Nenhuma solicitação encontrada.</p>
+  </ng-template>
+</div>

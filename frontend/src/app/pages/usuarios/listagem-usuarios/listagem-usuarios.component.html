@@ -1,0 +1,41 @@
+<h2>Usuários</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Email</th>
+      <th *ngIf="podeEditar() || podeExcluir()">Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let u of usuarios">
+      <td>{{ u.nome }}</td>
+      <td>{{ u.email }}</td>
+      <td *ngIf="podeEditar() || podeExcluir()">
+        <button *ngIf="podeEditar()" (click)="editarUsuario(u)">Editar</button>
+        <button *ngIf="podeExcluir()" (click)="excluirUsuario(u)">Excluir</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Funcionários</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Cargo</th>
+      <th *ngIf="podeEditar() || podeExcluir()">Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let f of funcionarios">
+      <td>{{ f.nome }}</td>
+      <td>{{ f.cargo }}</td>
+      <td *ngIf="podeEditar() || podeExcluir()">
+        <button *ngIf="podeEditar()" (click)="editarFuncionario(f)">Editar</button>
+        <button *ngIf="podeExcluir()" (click)="excluirFuncionario(f)">Excluir</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

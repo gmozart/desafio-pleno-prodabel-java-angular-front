@@ -1,0 +1,52 @@
+<div class="container-cadastro">
+  <h2>Cadastro de Solicitação</h2>
+
+  <form [formGroup]="cadastroForm" (ngSubmit)="submit()">
+    <div>
+      <label>Descrição:</label>
+      <textarea formControlName="descricao"></textarea>
+      <div *ngIf="cadastroForm.get('descricao')?.touched && cadastroForm.get('descricao')?.invalid">
+        A descrição deve ter pelo menos 5 caracteres.
+      </div>
+    </div>
+
+    <div>
+      <label>ID do Usuário:</label>
+      <input type="number" formControlName="usuarioId">
+      <div *ngIf="cadastroForm.get('usuarioId')?.touched && cadastroForm.get('usuarioId')?.invalid">
+        O ID do usuário é obrigatório.
+      </div>
+    </div>
+
+    <div>
+      <label>ID do Funcionário (opcional):</label>
+      <input type="number" formControlName="funcionarioId">
+    </div>
+
+    <fieldset formGroupName="bairro">
+      <legend>Bairro</legend>
+
+      <div>
+        <label>Nome:</label>
+        <input formControlName="nome">
+      </div>
+
+      <div>
+        <label>Cidade:</label>
+        <input formControlName="cidade">
+      </div>
+
+      <div>
+        <label>Estado:</label>
+        <input formControlName="estado">
+      </div>
+
+      <div>
+        <label>CEP:</label>
+        <input formControlName="cep" placeholder="00000-000">
+      </div>
+    </fieldset>
+
+    <button type="submit">Cadastrar</button>
+  </form>
+</div>

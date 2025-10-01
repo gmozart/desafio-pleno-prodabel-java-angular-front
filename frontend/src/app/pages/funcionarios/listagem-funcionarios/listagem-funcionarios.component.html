@@ -1,0 +1,20 @@
+<h2>Funcionários</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Cargo</th>
+      <th *ngIf="authService.isGerente()">Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let func of funcionarios">
+      <td>{{func.nome}}</td>
+      <td>{{func.cargo}}</td>
+      <td *ngIf="authService.isGerente()">
+        <button (click)="editarFuncionario(func)">Editar</button>
+        <button (click)="deletarFuncionario(func.id)">Excluir</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

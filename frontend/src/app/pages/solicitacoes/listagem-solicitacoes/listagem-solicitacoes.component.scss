@@ -1,0 +1,53 @@
+/* listagem-solicitacoes.component.scss */
+
+/* Container geral */
+.container-solicitacoes {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* Tabela */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ccc;
+}
+
+th {
+  background-color: #1976d2; /* azul Material */
+  color: #fff;
+}
+
+tr:hover {
+  background-color: #f5f5f5;
+}
+
+/* Botões de ação */
+button {
+  margin-right: 5px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button.editar {
+  background-color: #ffc107; /* amarelo */
+  color: #000;
+}
+
+button.deletar {
+  background-color: #f44336; /* vermelho */
+  color: #fff;
+}
+
+button:hover {
+  opacity: 0.8;
+}
